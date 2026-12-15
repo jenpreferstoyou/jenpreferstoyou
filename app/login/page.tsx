@@ -1,11 +1,9 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 export default function Login() {
-  const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [mode, setMode] = useState<"signin" | "signup">("signin");
@@ -33,7 +31,7 @@ export default function Login() {
 
         setMessage("Signed in successfully. Opening your account…");
         setMessageType("success");
-        const requestedNext = searchParams.get("next");
+        const requestedNext = new URLSearchParams(window.location.search).get("next");
         const next = requestedNext && requestedNext.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/";
         window.location.assign(next);
         return;
