@@ -1,2 +1,3 @@
 import Link from "next/link";
-export default function Archive(){return <main className="main dashboard"><div className="eyebrow">The archive</div><h1>Archive</h1><p className="lead">A growing index of published writings and collections. Search, filters, dates, and publication metadata will be connected to the content database as the publishing system is completed.</p><Link href="/publications">Browse publications →</Link><p className="note"><Link href="/">← Home</Link></p></main>}
+import PublicArticleList from "@/components/public-article-list";
+export default function Archive(){return <main className="main dashboard"><div className="eyebrow">The archive</div><h1>Archive</h1><p className="lead">A chronological index of public writings. Only articles deliberately published by the creator appear here.</p><PublicArticleList/><p className="note"><Link href="/publications">Browse publications →</Link> · <Link href="/">← Home</Link></p></main>}
