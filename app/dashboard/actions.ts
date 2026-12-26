@@ -73,3 +73,21 @@ export async function updatePublication(formData:FormData){
  if(error)throw new Error(error.message);
  revalidatePath("/dashboard/content");revalidatePath("/publications");revalidatePath("/archive");
 }
+
+export async function submitReaderCorner(formData:FormData){
+ const supabase=await createClient();const{data:{user}}=await supabase.auth.getUser();
+ if(!user)redirect("/login?next=/reader-corner");
+ const body=String(formData.get("body")??"").trim();
+ const displayName=String(formData.get("display_name")??"").trim().slice(0,60);
+ if(body.length<1||body.length>3000)throw new Error("Your entry must be between 1 and 3,000 characters.");
+ const{error}=await supabase.from("reader_corner_submissions").insert({user_id:user.id,display_name:displayName||"Reader",body,status:"pending"});
+ if(error)throw new Error(error.message);
+ revalidatePath("/reader-corner");redirect("/reader-corner?submitted=1");
+}
+export async function moderateReaderCorner(formData:FormData){
+ const supabase=await requireOwner();const id=String(formData.get("id")??"");const status=String(formData.get("status")??"");
+ if(!id||!["approved","rejected"].includes(status))throw new Error("Invalid moderation action.");
+ const{error}=await supabase.from("reader_corner_submissions").update({status,reviewed_at:new Date().toISOString()}).eq("id",id);
+ if(error)throw new Error(error.message);
+ revalidatePath("/dashboard/content");revalidatePath("/reader-corner");
+}
