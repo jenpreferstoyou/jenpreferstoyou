@@ -1,0 +1,4 @@
+"use client";
+import {useEffect,useState} from "react";
+type Theme="system"|"light"|"dark";
+export default function ThemeToggle(){const[theme,setTheme]=useState<Theme>("system");useEffect(()=>{const saved=localStorage.getItem("jpty-theme");if(saved==="light"||saved==="dark"||saved==="system")setTheme(saved);},[]);useEffect(()=>{if(theme==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",theme);localStorage.setItem("jpty-theme",theme);},[theme]);function cycle(){setTheme(value=>value==="system"?"light":value==="light"?"dark":"system");}return <button type="button" className="theme-toggle" onClick={cycle} aria-label={"Theme: "+theme+". Change theme."}>◐ {theme}</button>}
