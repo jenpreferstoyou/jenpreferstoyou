@@ -45,3 +45,31 @@ export async function setArticleStatus(formData:FormData){
  if(error)throw new Error(error.message);
  revalidatePath("/dashboard/content");revalidatePath("/publications");revalidatePath("/archive");
 }
+
+export async function updateArticle(formData:FormData){
+ const supabase=await requireOwner();
+ const id=String(formData.get("id")??"");
+ const title=String(formData.get("title")??"").trim();
+ const slug=cleanSlug(String(formData.get("slug")??title));
+ const publicationId=String(formData.get("publication_id")??"");
+ const subtitle=String(formData.get("subtitle")??"").trim();
+ const body=String(formData.get("body")??"").trim();
+ if(!id||!title||!slug||!publicationId||!body)throw new Error("All article fields are required.");
+ const {error}=await supabase.from("articles").update({title,slug,publication_id:publicationId,subtitle,body:{text:body}}).eq("id",id);
+ if(error)throw new Error(error.message);
+ revalidatePath("/dashboard/content");revalidatePath("/archive");revalidatePath("/publications");
+ redirect("/dashboard/content");
+}
+export async function updatePublication(formData:FormData){
+ const supabase=await requireOwner();
+ const id=String(formData.get("id")??"");
+ const title=String(formData.get("title")??"").trim();
+ const slug=cleanSlug(String(formData.get("slug")??title));
+ const language=String(formData.get("language")??"en");
+ const description=String(formData.get("description")??"").trim();
+ const isPublished=String(formData.get("is_published")??"") === "true";
+ if(!id||!title||!slug)throw new Error("Publication title and slug are required.");
+ const {error}=await supabase.from("publications").update({title,slug,language,description,is_published:isPublished}).eq("id",id);
+ if(error)throw new Error(error.message);
+ revalidatePath("/dashboard/content");revalidatePath("/publications");revalidatePath("/archive");
+}
