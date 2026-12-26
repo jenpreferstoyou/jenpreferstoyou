@@ -5,7 +5,6 @@
 :root[data-theme="dark"]{color-scheme:dark;--paper:#171715;--surface:#22211f;--ink:#f4f1eb;--muted:#aaa59c;--line:#45423d;--soft:#302e2a}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#171715;--surface:#22211f;--ink:#f4f1eb;--muted:#aaa59c;--line:#45423d;--soft:#302e2a}}
 :root[data-theme="light"]{color-scheme:light}
-:root[data-theme="dark"] .lead,@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .lead{color:#c9c4bb}}
 :root[data-theme="dark"] .art-panel,:root[data-theme="dark"] .auth-card,:root[data-theme="dark"] .tile,:root[data-theme="dark"] .site-search,:root[data-theme="dark"] .field input,:root[data-theme="dark"] .field textarea,:root[data-theme="dark"] .field select{background:var(--surface);color:var(--ink)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .art-panel,:root:not([data-theme="light"]) .auth-card,:root:not([data-theme="light"]) .tile,:root:not([data-theme="light"]) .site-search,:root:not([data-theme="light"]) .field input,:root:not([data-theme="light"]) .field textarea,:root:not([data-theme="light"]) .field select{background:var(--surface);color:var(--ink)}}
 :root[data-theme="dark"] .lead{color:#c9c4bb}
