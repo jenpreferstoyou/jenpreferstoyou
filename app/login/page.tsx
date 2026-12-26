@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 
 export default function Login() {
   const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [message, setMessage] = useState("");
@@ -37,10 +38,12 @@ export default function Login() {
         return;
       }
 
+      const normalizedUsername = username.trim().toLowerCase();
+      if (!/^[a-z0-9_]{3,24}$/.test(normalizedUsername)) throw new Error("Username must be 3–24 characters and use only letters, numbers, or underscores.");
       const { data, error } = await supabase.auth.signUp({
         email: email.trim(),
         password,
-        options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+        options: { emailRedirectTo: `${window.location.origin}/auth/callback`, data: { username: normalizedUsername, display_name: normalizedUsername } },
       });
       if (error) throw error;
 
@@ -85,6 +88,7 @@ export default function Login() {
         <p className="note">An account is optional. You can read all public writings without signing in. Create an account only if you want personal reader features.</p>
 
         <form onSubmit={submit}>
+          {mode === "signup" && <div className="field"><label htmlFor="account-username">Unique username</label><input id="account-username" type="text" required minLength={3} maxLength={24} pattern="[A-Za-z0-9_]{3,24}" value={username} onChange={(event) => setUsername(event.target.value)} autoComplete="username" /><span className="note">3–24 letters, numbers, or underscores. Usernames are case-insensitive.</span></div>}
           <div className="field">
             <label htmlFor="account-email">Email address</label>
             <input id="account-email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" />
