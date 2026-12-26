@@ -57,7 +57,7 @@ Functional owner-only tools for page/navigation editing, publication and article
 Separate interface localization from article translation. Offer original-only, ask-to-translate, and automatic preference modes; visibly label machine translations; preserve formatting; cache safely; disclose external providers. Never send private notes or private reader data to translation providers.
 
 ## Technical architecture and hosting
-- Existing baseline: Next.js 15, React 19, TypeScript, Supabase Auth/Postgres/Storage.
+- Existing baseline: Next.js 16.5.3, React 19, TypeScript, Supabase Auth/Postgres/Storage.
 - GitHub Pages cannot run Next.js server routes, middleware, or server-side Supabase authorization. Use a compatible Next.js host (for example, Vercel or equivalent) for the production application; retain GitHub as source control.
 - Do not assume existing Supabase project configuration is valid. Verify environment variable names and deployment settings without exposing secret values.
 - Public reads are restricted to explicitly published content. Drafts, scheduled articles, unpublished publications, private notes, profiles, and account data must not be exposed to anonymous users.
