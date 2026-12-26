@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function SiteFooter(){return <footer className="footer"><span>JENPREFERSTOYOU · ONE UMBRELLA. DIFFERENT EXPERIENCES.</span><span><Link href="/terms">Terms</Link> · <Link href="/community-guidelines">Community Guidelines</Link> · <Link href="/feed.xml">RSS</Link></span></footer>}
