@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function SheSpeaks(){return <main className="main dashboard"><div className="eyebrow">Advocacy and perspectives</div><h1>She Speaks</h1><p className="lead">A space for advocacy, observations, and perspectives on issues that deserve thoughtful attention. Only reviewed and intentionally published materials will be made public.</p><p className="note"><Link href="/">← Home</Link></p></main>}
