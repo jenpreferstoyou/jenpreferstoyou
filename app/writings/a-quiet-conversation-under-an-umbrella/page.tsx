@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function QuietConversation(){return <main className="main dashboard"><div className="eyebrow">English writings</div><h1>A Quiet Conversation Under an Umbrella</h1><p className="lead">A collection of reflections, observations, memories, and conversations about life and the things we carry quietly.</p><p className="note">No articles have been published in this collection yet. Published entries will be readable here without signing in.</p><Link href="/publications">← Publications</Link></main>}
