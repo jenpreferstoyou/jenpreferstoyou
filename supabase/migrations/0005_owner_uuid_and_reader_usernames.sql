@@ -39,14 +39,14 @@ drop policy if exists "Owner manages site settings" on public.site_settings;
 create policy "Owner manages site settings" on public.site_settings
 for all to authenticated using (public.is_site_owner()) with check (public.is_site_owner());
 
--- Normalize legacy usernames and clear duplicate or invalid values before adding constraints.
-update public.profiles set username = lower(username) where username is not null;
+-- Clear case-insensitive duplicates before normalizing legacy usernames.
 with ranked as (
   select id, row_number() over (partition by lower(username) order by created_at, id) as position
   from public.profiles where username is not null
 )
 update public.profiles p set username = null
 from ranked r where p.id = r.id and r.position > 1;
+update public.profiles set username = lower(username) where username is not null;
 update public.profiles set username = null
 where username is not null and username !~ '^[a-z0-9_]{3,24}$';
 
