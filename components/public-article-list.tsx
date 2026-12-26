@@ -2,7 +2,7 @@ import Link from "next/link";
 import {createClient} from "@/lib/supabase/server";
 type Props={publicationSlug?:string;limit?:number};
 export default async function PublicArticleList({publicationSlug,limit=100}:Props){
- let supabase;
+ let supabase: Awaited<ReturnType<typeof createClient>>;
  try { supabase=await createClient(); } catch { return <div className="callout"><p>The public library is being configured.</p><p className="note">Please return later to browse published entries.</p></div>; }
  let query=supabase.from("articles").select("slug,title,subtitle,published_at,publications!inner(slug,title,is_published)").eq("status","published").eq("publications.is_published",true).order("published_at",{ascending:false}).limit(limit);
  if(publicationSlug)query=query.eq("publications.slug",publicationSlug);
