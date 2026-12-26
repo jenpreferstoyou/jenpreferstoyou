@@ -1,0 +1,47 @@
+"use server";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+
+async function requireOwner(){
+ const supabase=await createClient();
+ const {data:{user}}=await supabase.auth.getUser();
+ const ownerId=process.env.SUPABASE_OWNER_USER_ID;
+ if(!user||!ownerId||user.id!==ownerId||(user.app_metadata?.role!=="owner"))throw new Error("Owner access is not configured for this account.");
+ return supabase;
+}
+function cleanSlug(value:string){return value.trim().toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-|-$/g,"").slice(0,90);}
+export async function createPublication(formData:FormData){
+ const supabase=await requireOwner();
+ const title=String(formData.get("title")??"").trim();
+ const slug=cleanSlug(String(formData.get("slug")??title));
+ const language=String(formData.get("language")??"en");
+ const description=String(formData.get("description")??"").trim();
+ if(!title||!slug)throw new Error("A title and valid slug are required.");
+ const {error}=await supabase.from("publications").insert({title,slug,language,description,is_published:false});
+ if(error)throw new Error(error.message);
+ revalidatePath("/dashboard");revalidatePath("/dashboard/content");
+ redirect("/dashboard/content");
+}
+export async function createArticle(formData:FormData){
+ const supabase=await requireOwner();
+ const title=String(formData.get("title")??"").trim();
+ const slug=cleanSlug(String(formData.get("slug")??title));
+ const publicationId=String(formData.get("publication_id")??"");
+ const subtitle=String(formData.get("subtitle")??"").trim();
+ const body=String(formData.get("body")??"").trim();
+ if(!title||!slug||!publicationId||!body)throw new Error("Title, slug, publication, and article text are required.");
+ const {error}=await supabase.from("articles").insert({title,slug,publication_id:publicationId,subtitle,body:{text:body},status:"draft"});
+ if(error)throw new Error(error.message);
+ revalidatePath("/dashboard/content");revalidatePath("/publications");
+ redirect("/dashboard/content");
+}
+export async function setArticleStatus(formData:FormData){
+ const supabase=await requireOwner();
+ const id=String(formData.get("id")??"");
+ const status=String(formData.get("status")??"");
+ if(!id||!["draft","published","archived"].includes(status))throw new Error("Invalid article status.");
+ const {error}=await supabase.from("articles").update({status,published_at:status==="published"?new Date().toISOString():null}).eq("id",id);
+ if(error)throw new Error(error.message);
+ revalidatePath("/dashboard/content");revalidatePath("/publications");revalidatePath("/archive");
+}
