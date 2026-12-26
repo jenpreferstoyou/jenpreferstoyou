@@ -8,7 +8,7 @@ export async function GET() {
   const {data}=await supabase.from("articles").select("slug,title,subtitle,published_at,publications!inner(slug,title,is_published)").eq("status","published").eq("publications.is_published",true).order("published_at",{ascending:false}).limit(50);
   const items=(data??[]).map((article:any)=>{
    const publication=Array.isArray(article.publications)?article.publications[0]:article.publications;
-   const url=`${site}/read/${article.slug}`;
+   const url=`${site}/read/${publication?.slug??"archive"}/${article.slug}`;
    return `<item><title>${escapeXml(article.title)}</title><description>${escapeXml(article.subtitle??"")}</description><link>${escapeXml(url)}</link><guid>${escapeXml(url)}</guid>${article.published_at?`<pubDate>${new Date(article.published_at).toUTCString()}</pubDate>`:""}</item>`;
   }).join("");
   const xml=`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>JENPREFERSTOYOU</title><link>${escapeXml(site)}</link><description>Public writings and reflections under one umbrella.</description>${items}</channel></rss>`;
