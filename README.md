@@ -3,7 +3,7 @@
 Public editorial website and personal library. Visitors can read published work without signing in; reader accounts are optional and reserved for personal tools.
 
 ## Stack
-Next.js 15, React 19, TypeScript, Supabase Auth/Postgres.
+Next.js 16.5.3, React 19, TypeScript, Supabase Auth/Postgres.
 
 ## Local development
 1. Install Node.js.
