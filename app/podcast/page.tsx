@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function Podcast(){return <main className="main dashboard"><div className="eyebrow">Listen and reflect</div><h1>Podcast</h1><p className="lead">A dedicated home for podcast episodes, audio reflections, episode notes, and related writings. Episodes will appear here when publication content is added through the creator dashboard.</p><p className="note"><Link href="/">← Home</Link></p></main>}

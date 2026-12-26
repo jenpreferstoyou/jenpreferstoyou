@@ -1,0 +1,3 @@
+import Link from "next/link";
+import ThemeToggle from "@/components/theme-toggle";
+export default function SiteHeader(){return <header className="topbar"><Link className="brand" href="/">JENPREFERSTOYOU</Link><nav className="nav"><Link href="/">Home</Link><Link href="/publications">Writings</Link><Link href="/archive">Archive</Link><Link href="/search">Search</Link><Link href="/podcast">Podcast</Link><Link href="/she-speaks">She Speaks</Link><Link href="/about">About</Link><Link href="/reader-corner">Reader’s Corner</Link><Link href="/privacy-copyright">Privacy</Link><Link href="/contact">Contact</Link><Link href="/reader">My reading</Link><Link href="/login">Sign in</Link><ThemeToggle/></nav></header>}

@@ -1,0 +1,3 @@
+import Link from "next/link";
+import PublicationSearch from "@/components/publication-search";
+export default function Publications(){return <main className="main dashboard"><div className="eyebrow">The writing shelves</div><h1>Publications</h1><p className="lead">Explore the different collections under the JENPREFERSTOYOU umbrella. Public entries will be available to read without an account.</p><PublicationSearch/><p className="note" style={{marginTop:28}}><Link href="/">← Home</Link> · <Link href="/feed.xml">RSS feed</Link></p></main>}

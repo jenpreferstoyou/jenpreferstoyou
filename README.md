@@ -1,20 +1,24 @@
 # JENPREFERSTOYOU
 
-Private Next.js application for the JENPREFERSTOYOU publishing and community platform.
+Public editorial website and personal library. Visitors can read published work without signing in; reader accounts are optional and reserved for personal tools.
 
 ## Stack
-Next.js 15, React 19, TypeScript, Supabase Auth/Postgres/Storage.
+Next.js 16.5.3, React 19, TypeScript, Supabase Auth/Postgres.
 
-## Local setup
-1. Install Node.js and Git.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env.local`.
-4. Create a Supabase project and fill in its URL and anon/publishable key.
-5. Apply `supabase/migrations/0001_initial_schema.sql` in the Supabase SQL Editor.
-6. Run `npm run dev` and open http://localhost:3000.
+## Local development
+1. Install Node.js.
+2. Run npm install.
+3. Copy .env.example to .env.local and fill in the public Supabase URL and publishable/anon key.
+4. Run npm run dev and open http://localhost:3000.
 
-## Owner provisioning
-Create and verify the owner account through Supabase Auth. Obtain its Auth user UUID from the Supabase dashboard and set `SUPABASE_OWNER_USER_ID` in the server environment. Never determine owner status from a display name or user-entered email. Do not expose service-role keys.
+## Database
+Review and apply the Supabase migrations in order from supabase/migrations. Committing a migration does not apply it to the hosted database. Test migrations and RLS behavior in a non-production Supabase project first.
+
+## Creator provisioning
+The creator dashboard requires both SUPABASE_OWNER_USER_ID (server-only environment variable) and the trusted Auth app_metadata.role=owner claim. Provision that claim only through a trusted Supabase administrator operation. Never trust username, display name, or user_metadata for authorization.
+
+## Hosting
+GitHub Pages cannot run Next.js server components, middleware, route handlers, or server actions. Deploy this application to a Next.js-compatible host. See docs/DEPLOYMENT_AND_SETUP.md.
 
 ## Status
-This is an initial scaffold with sign-in UI, protected route middleware, owner-dashboard gate, and starter database migration. Production OAuth, owner provisioning, translation, media policies, community features, and deployment still require configuration and testing. See `docs/IMPLEMENTATION_STATUS.md`.
+The development/guest-first-platform branch contains an incremental foundation: guest-first route access, public writing collection routes, public article reader, local reading controls/bookmarks, RSS route, owner publication/article draft studio, RLS migrations, and setup documentation. The full approved platform is not yet complete or production-verified. See docs/MASTER_DEVELOPMENT_PLAN.md and docs/DEPLOYMENT_AND_SETUP.md.

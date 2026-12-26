@@ -1,0 +1,10 @@
+"use client";
+import {FormEvent,useEffect,useState} from "react";
+import {useRouter} from "next/navigation";
+import {createClient} from "@/lib/supabase/client";
+export default function CompleteProfile(){
+ const router=useRouter();const[username,setUsername]=useState("");const[message,setMessage]=useState("");const[busy,setBusy]=useState(false);
+ useEffect(()=>{const supabase=createClient();supabase.auth.getUser().then(({data})=>{if(!data.user)router.replace("/login");});},[router]);
+ async function submit(event:FormEvent<HTMLFormElement>){event.preventDefault();const normalized=username.trim().toLowerCase();if(!/^[a-z0-9_]{3,24}$/.test(normalized)){setMessage("Use 3–24 lowercase letters, numbers, or underscores.");return;}setBusy(true);setMessage("");try{const supabase=createClient();const{data:{user}}=await supabase.auth.getUser();if(!user){router.replace("/login");return;}const{error}=await supabase.from("profiles").update({username:normalized}).eq("id",user.id);if(error)throw error;router.replace("/");router.refresh();}catch(error){setMessage(error instanceof Error?error.message:"Unable to save username.");}finally{setBusy(false);}}
+ return <main className="auth-wrap"><section className="auth-card"><div className="eyebrow">One last step</div><h1>Choose your username</h1><p className="note">Your account is ready. Choose a unique username to finish setting up your reader profile.</p><form onSubmit={submit}><div className="field"><label htmlFor="profile-username">Unique username</label><input id="profile-username" required minLength={3} maxLength={24} pattern="[A-Za-z0-9_]{3,24}" value={username} onChange={event=>setUsername(event.target.value)} autoComplete="username"/></div><button className="button wide" disabled={busy}>{busy?"Saving…":"Save username"}</button></form>{message&&<p className="note" role="alert">{message}</p>}</section></main>;
+}

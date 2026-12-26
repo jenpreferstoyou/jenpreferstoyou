@@ -1,0 +1,3 @@
+import Link from "next/link";
+import PublicArticleList from "@/components/public-article-list";
+export default function QuietConversation(){return <main className="main dashboard"><div className="eyebrow">English writings</div><h1>A Quiet Conversation Under an Umbrella</h1><p className="lead">A collection of reflections, observations, memories, and conversations about life and the things we carry quietly.</p><PublicArticleList publicationSlug="a-quiet-conversation-under-an-umbrella"/><p className="note"><Link href="/publications">← Publications</Link></p></main>}

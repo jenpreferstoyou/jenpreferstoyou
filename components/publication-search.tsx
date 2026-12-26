@@ -1,0 +1,8 @@
+"use client";
+import { useMemo, useState } from "react";
+import Link from "next/link";
+const entries=[
+{title:"SA TAHIMIK NA BAHAGI NG BUHAY",description:"Mga pagninilay, gunita, tanong, at obserbasyon.",href:"/writings/sa-tahimik-na-bahagi-ng-buhay",category:"Tagalog"},
+{title:"A QUIET CONVERSATION UNDER AN UMBRELLA",description:"Reflections, stories, and conversations.",href:"/writings/a-quiet-conversation-under-an-umbrella",category:"English"},
+{title:"LETTERS LEFT BEHIND",description:"Letters and words kept for meaningful moments.",href:"/writings/letters-left-behind",category:"Letters"}];
+export default function PublicationSearch(){const [query,setQuery]=useState("");const results=useMemo(()=>entries.filter(item=>(item.title+" "+item.description+" "+item.category).toLowerCase().includes(query.toLowerCase())),[query]);return <section aria-label="Search publications" style={{marginTop:28}}><label htmlFor="publication-search" className="eyebrow">Find a collection</label><input id="publication-search" className="site-search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search publications…"/><div className="tiles">{results.map(item=><article className="tile" key={item.href}><div className="status">{item.category}</div><h3>{item.title}</h3><p className="note">{item.description}</p><Link href={item.href}>Open collection →</Link></article>)}</div>{results.length===0&&<p className="note">No matching collection found.</p>}</section>}
