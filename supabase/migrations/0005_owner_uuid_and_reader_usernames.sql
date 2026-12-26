@@ -1,7 +1,8 @@
 -- Bind owner database privileges to one explicit Auth UUID, not merely a role claim.
 create schema if not exists private;
 create table if not exists private.owner_accounts (
-  user_id uuid primary key references auth.users(id) on delete cascade,
+  singleton boolean primary key default true check (singleton),
+  user_id uuid not null unique references auth.users(id) on delete cascade,
   created_at timestamptz not null default now()
 );
 revoke all on schema private from public, anon, authenticated;
@@ -15,7 +16,7 @@ security definer
 set search_path = pg_catalog, private, auth
 as $$
   select auth.uid() is not null
-    and auth.uid() = (select user_id from private.owner_accounts limit 1)
+    and auth.uid() = (select user_id from private.owner_accounts where singleton = true)
     and (auth.jwt() -> 'app_metadata' ->> 'role') = 'owner';
 $$;
 revoke all on function public.is_site_owner() from public, anon;
