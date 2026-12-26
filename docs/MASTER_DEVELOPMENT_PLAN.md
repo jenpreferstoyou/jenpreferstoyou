@@ -79,4 +79,26 @@ Production readiness requires build, typecheck, route, auth, RLS, accessibility,
 9. PWA and future Android/iOS/desktop packaging.
 
 ## Current implementation notes
-This document supersedes the previous authentication-required direction. Changes are being prepared on development/guest-first-platform; main remains untouched until review and validation.
+
+Implementation is in progress on `development/guest-first-platform`; `main` remains unchanged.
+
+### Implemented foundation
+- Guest-first public routes and published-only article/collection/archive/search queries.
+- Publication-scoped article URLs, RSS feed, and related-article suggestions.
+- Optional email/password registration with unique lowercase usernames, Google OAuth profile completion, and password recovery screens.
+- Reader font-size controls, focus mode, local guest bookmarks, synced signed-in bookmarks, reading progress, private notes, and a private reader library.
+- Moderated Reader's Corner with pending submissions and owner approve/reject queue.
+- Owner publication/article creation and editing, publishing/archiving, and collection visibility controls.
+- Owner access requires the exact server-configured Auth UUID, a private database owner registry record, and trusted `app_metadata.role=owner`.
+- Shared navigation, footer, and system/light/dark theme selector.
+- Initial privacy, terms, community guideline, contact, and deployment documentation.
+- SQL migrations 0001–0006 prepared but not applied to the live Supabase project.
+
+### Still required
+- Run and verify the latest Next.js 16.5.3 build and dependency audit.
+- Apply migrations to staging and production only after schema/RLS review.
+- Connect production hosting and encrypted environment variables.
+- Add verified public contact details, finalize retention/deletion/export processes, and obtain legal review.
+- Rich-text authoring, media management, scheduled publishing, full page/navigation CMS, translation provider integration, complete language switching, PWA packaging, accessibility/security tests, backup/restore verification, and creator artwork integration remain outstanding.
+
+A successful build is not equivalent to production readiness. Do not merge or deploy until the latest build, RLS, authentication, accessibility, and security checks pass and the creator has completed the required service configuration.
