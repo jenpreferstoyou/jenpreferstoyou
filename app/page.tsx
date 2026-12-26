@@ -9,7 +9,7 @@ const sections = [
 export default function Home() {
   return <div className="shell">
     <header className="topbar"><Link className="brand" href="/">JENPREFERSTOYOU</Link><nav className="nav">
-      <Link href="/">Home</Link><Link href="/publications">Writings</Link><Link href="/archive">Archive</Link><Link href="/podcast">Podcast</Link><Link href="/she-speaks">She Speaks</Link><Link href="/about">About</Link><Link href="/login">Reader account</Link>
+      <Link href="/">Home</Link><Link href="/publications">Writings</Link><Link href="/archive">Archive</Link><Link href="/podcast">Podcast</Link><Link href="/she-speaks">She Speaks</Link><Link href="/about">About</Link><Link href="/reader-corner">Reader’s Corner</Link><Link href="/privacy-copyright">Privacy</Link><Link href="/login">Reader account</Link>
     </nav></header>
     <main className="main">
       <section className="hero"><div><div className="eyebrow">A personal library of words and reflections</div>
