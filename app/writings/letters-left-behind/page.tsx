@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function LettersLeftBehind(){return <main className="main dashboard"><div className="eyebrow">Letters and keepsakes</div><h1>Letters Left Behind</h1><p className="lead">A collection for letters, words, and thoughts written for people, moments, and versions of ourselves that remain meaningful.</p><p className="note">No public letters have been published here yet. Private letters and personal materials will not be exposed without explicit publication.</p><Link href="/publications">← Publications</Link></main>}
