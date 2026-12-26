@@ -1,0 +1,6 @@
+import Link from "next/link";
+export default function Publications(){return <main className="main dashboard"><div className="eyebrow">The writing shelves</div><h1>Publications</h1><p className="lead">Explore the different collections under the JENPREFERSTOYOU umbrella. Public entries will be available to read without an account.</p><div className="tiles">
+<article className="tile"><div className="status">Tagalog</div><h3>SA TAHIMIK NA BAHAGI NG BUHAY</h3><p className="note">Mga kuwentong hindi laging kailangang sabihin nang malakas.</p><Link href="/writings/sa-tahimik-na-bahagi-ng-buhay">Open collection →</Link></article>
+<article className="tile"><div className="status">English</div><h3>A QUIET CONVERSATION UNDER AN UMBRELLA</h3><p className="note">Reflections, observations, and conversations.</p><Link href="/writings/a-quiet-conversation-under-an-umbrella">Open collection →</Link></article>
+<article className="tile"><div className="status">Letters</div><h3>LETTERS LEFT BEHIND</h3><p className="note">Letters and words gathered in one place.</p><Link href="/writings/letters-left-behind">Open collection →</Link></article>
+</div><p className="note"><Link href="/">← Home</Link></p></main>}
