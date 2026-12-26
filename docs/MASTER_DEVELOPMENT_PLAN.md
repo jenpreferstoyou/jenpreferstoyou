@@ -1,57 +1,82 @@
 # JENPREFERSTOYOU — Master Development Plan
-Version 7.0 · December 2026
+Version 8.0 · December 2026
 
-## Vision
-An independent literary publishing and community platform for reading, writing, discovering, and connecting. Public identity is JENPREFERSTOYOU; the creator remains anonymous.
+## Product direction
+A public editorial personal-library and publishing website. Visitors can browse and read all content explicitly published by the creator without registering or signing in. Accounts are optional and exist only for personal reader features.
 
-## Brand
-- Minimalist black, white, warm ivory, charcoal, and grey editorial identity.
-- Preserve original umbrella logos, publication artwork, and signature unchanged.
-- No public creator portrait. Never add the private portrait to public assets.
-- Light, dark, and system theme modes.
-- Silent opening sequence: umbrella mark, wordmark, sign-in.
+## Public identity and privacy
+- Public brand: JENPREFERSTOYOU. Creator display identity: JEN.
+- Do not publish the creator's private portrait, private contact details, diary source files, credentials, or personal account identifiers.
+- Preserve supplied umbrella logos, publication artwork, and signature assets unchanged.
+- Minimalist black, white, warm ivory, charcoal, and grey editorial design; light/dark/system themes.
+- Silent opening identity treatment; do not block reading behind sign-in.
 
-## Accounts and access
-- Main platform requires authentication.
-- Email/password registration, verification, sign-in, recovery, and Google OAuth.
-- Creator display name JEN; reserved username jenpreferstoyou.
-- Official owner is provisioned using immutable Supabase Auth UUID, never a user-entered name.
-- Server-side owner checks and database RLS are mandatory.
-- Verified members should automatically follow the official creator through a secure server-side workflow; not yet enabled.
+## Access model
+### Guests
+- Read published pages and articles, browse publications, search and filter public archive, and share public URLs.
+- No account required for public reading.
+### Optional reader accounts
+- Email-based registration, verification, sign-in, recovery, and optional Google OAuth.
+- Unique username; never use a display name or username as proof of administrator status.
+- Private bookmarks, reading progress/history, notes, accessibility and language preferences, and optional reader-corner submissions.
+- Reader private data must be isolated to the owning account by RLS.
+### Creator
+- Only the securely provisioned owner Auth UUID may access publishing and administration tools.
+- Owner checks must be server-side and enforced in database write operations. No client-side role trust.
+- Username jenpreferstoyou and display name JEN are presentation identifiers only, not authentication factors.
 
-## Pages
-Independent Home, About, Behind the Umbrella, Beyond the Umbrella, Publications, English publication, Tagalog publication, Explore, Community, Search, Contact, and Account routes. Home should be concise; article pages may scroll normally.
+## Information architecture
+- Home
+- Writings: SA TAHIMIK NA BAHAGI NG BUHAY; A QUIET CONVERSATION UNDER AN UMBRELLA; LETTERS LEFT BEHIND
+- Podcast
+- She Speaks / Advocacy
+- About / Behind the Umbrella
+- Archive, Library, Search
+- Reader's Corner (moderated)
+- Privacy & Copyright
+- Contact
+- Optional account pages and private reader tools
+Each primary section is an independent page. The homepage remains concise.
 
-## Owner tools
-Dashboard modules: overview, page editor, media library, publication CMS, navigation, appearance, member management, projects, translation settings, security, backups, and audit logs. Owner must be able to create, edit, preview, publish, unpublish, schedule, archive, and manage media without source-code edits.
+## Approved reader features
+1. Distraction-free Reading Mode
+2. Reading Progress and History
+3. Letters Left Behind
+4. You Might Relate To This
+5. Private Reading Notes
+6. Advanced Archive
+7. Reading Accessibility
+8. Privacy and Copyright Center
+9. RSS / Publication Updates
+10. Optional moderated Reader's Corner
 
-## Publications
-- A QUIET CONVERSATION UNDER AN UMBRELLA (English).
-- SA TAHIMIK NA BAHAGI NG BUHAY (Tagalog).
-Preserve original artwork and aspect ratios. Show covers fully without stretching or unwanted cropping.
+## Publishing and owner dashboard
+Functional owner-only tools for page/navigation editing, publication and article CRUD, drafts, preview, scheduling, publishing/unpublishing, archive, media management, moderation, member/role administration, translation settings, security, backups, and audit logs. No placeholder modules in the final release.
 
 ## Translation
-Language detection, preferred target language, original-only / ask / automatic modes, visible Original and Translate controls, machine-translation labels, preserved formatting, caching, provider abstraction, and graceful failure. Private messages must not be sent to an external provider without explicit user action and disclosure. UI localization is separate from content translation.
+Separate interface localization from article translation. Offer original-only, ask-to-translate, and automatic preference modes; visibly label machine translations; preserve formatting; cache safely; disclose external providers. Never send private notes or private reader data to translation providers.
 
-## Community roadmap
-Profiles, follows, feed, posts, reactions, comments, bookmarks, groups, notifications, reporting, moderation, and private messaging. Voice/video calls are later phase.
+## Technical architecture and hosting
+- Existing baseline: Next.js 15, React 19, TypeScript, Supabase Auth/Postgres/Storage.
+- GitHub Pages cannot run Next.js server routes, middleware, or server-side Supabase authorization. Use a compatible Next.js host (for example, Vercel or equivalent) for the production application; retain GitHub as source control.
+- Do not assume existing Supabase project configuration is valid. Verify environment variable names and deployment settings without exposing secret values.
+- Public reads are restricted to explicitly published content. Drafts, scheduled articles, unpublished publications, private notes, profiles, and account data must not be exposed to anonymous users.
+- Server-only secrets; never commit .env files, service-role keys, OAuth secrets, or passwords.
 
-## Architecture
-Next.js, React, TypeScript; Supabase PostgreSQL, Auth, Storage, Realtime; Vercel hosting; private GitHub repository. Server-only secrets. No service-role key in client code.
+## Security and quality requirements
+HTTPS, secure sessions, server authorization, least-privilege RLS, input validation, rate limiting, upload restrictions, safe rich-text rendering, audit logs, backups, account export/deletion, privacy policy, terms, and community guidelines.
+Production readiness requires build, typecheck, route, auth, RLS, accessibility, responsive, and security tests. Do not claim production security until tested.
 
-## Security
-HTTPS, secure sessions, server authorization, RLS, input validation, rate limiting, upload restrictions, audit logs, backups, account export/deletion, privacy policy, terms, and community guidelines. Do not claim production security unless implemented and audited.
+## Delivery sequence
+1. Guest-first application foundation and deployment architecture.
+2. Database migrations and secure optional accounts.
+3. Full public pages, navigation, publication and article experience.
+4. Owner dashboard and publishing CMS.
+5. Ten approved reader features.
+6. Translation, RSS, moderation, and media workflows.
+7. Security, accessibility, responsive QA and automated tests.
+8. Production deployment and owner acceptance.
+9. PWA and future Android/iOS/desktop packaging.
 
-## Delivery stages
-1. Application foundation and design.
-2. Authentication and secure owner provisioning.
-3. Dashboard and CMS.
-4. Media library and publication pages.
-5. Translation.
-6. Community and messaging.
-7. Security, accessibility, and QA.
-8. Deployment and owner acceptance.
-9. PWA, Android, iOS, and desktop.
-
-## Current state
-This is the specification. The repository contains an initial scaffold, auth UI, route gate, owner UUID check, and starter migration. External configuration, remaining features, tests, and deployment are outstanding. See docs/IMPLEMENTATION_STATUS.md.
+## Current implementation notes
+This document supersedes the previous authentication-required direction. Changes are being prepared on development/guest-first-platform; main remains untouched until review and validation.
