@@ -82,7 +82,7 @@ export default function Login() {
       <section className="auth-card">
         <div className="eyebrow">Welcome under the umbrella</div>
         <h1>{mode === "signin" ? "Sign in" : "Create your account"}</h1>
-        <p className="note">Sign in to continue to JENPREFERSTOYOU.</p>
+        <p className="note">An account is optional. You can read all public writings without signing in. Create an account only if you want personal reader features.</p>
 
         <form onSubmit={submit}>
           <div className="field">
@@ -114,7 +114,7 @@ export default function Login() {
             {mode === "signin" ? "Create an account" : "Sign in"}
           </button>
         </p>
-        <p className="note"><a href="/">← Back to home</a></p>
+        <p className="note"><a href="/">← Back to home</a></p><p className="note">Public reading is open to everyone. No account is required to browse publications.</p>
       </section>
     </main>
   );
