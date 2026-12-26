@@ -1,0 +1,9 @@
+"use client";
+import { useEffect, useState } from "react";
+type Props = { articleSlug?: string };
+export default function ReaderTools({ articleSlug = "" }: Props) {
+ const [font,setFont]=useState(18),[focus,setFocus]=useState(false),[saved,setSaved]=useState(false),[ready,setReady]=useState(false);
+ useEffect(()=>{try{const items:string[]=JSON.parse(localStorage.getItem("jpty-bookmarks")||"[]");setSaved(items.includes(articleSlug));}catch{}setReady(true);},[articleSlug]);
+ function toggleSave(){if(!articleSlug)return;let items:string[]=[];try{items=JSON.parse(localStorage.getItem("jpty-bookmarks")||"[]");}catch{}const next=saved?items.filter(x=>x!==articleSlug):[...items.filter(x=>x!==articleSlug),articleSlug];localStorage.setItem("jpty-bookmarks",JSON.stringify(next));setSaved(!saved);}
+ return <div className={focus?"reader-tools reader-focus":"reader-tools"}><button onClick={()=>setFont(v=>Math.max(15,v-1))} aria-label="Decrease text size">A−</button><button onClick={()=>setFont(v=>Math.min(25,v+1))} aria-label="Increase text size">A+</button><button onClick={()=>setFocus(v=>!v)} aria-pressed={focus}>{focus?"Exit focus":"Focus reading"}</button>{articleSlug&&<button onClick={toggleSave} aria-pressed={saved} disabled={!ready}>{saved?"Saved on this device":"Save on this device"}</button>}<style jsx>{`.reader-tools{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0;padding:12px 0;border-block:1px solid #d8d5d0}button{background:transparent;border:1px solid #aaa;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer}button[aria-pressed=true]{background:#111;color:white;border-color:#111}`}</style><style jsx global>{`.reading-content{font-size:${font}px;line-height:2}body:has(.reader-focus) .topbar,body:has(.reader-focus) .footer{opacity:.15}`}</style></div>;
+}
